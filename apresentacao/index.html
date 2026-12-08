@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0c0e">
+<title>Onda do Estilo · proposta do site + sistema</title>
+<link rel="icon" href="../assets/icones/loja-32.png" type="image/png">
+<link rel="stylesheet" href="../assets/css/base.css">
+<style>
+/* ============ proposta · Onda do Estilo ============ */
+:root { --radio-h: 0px; }
+html { overflow-x: clip; }
+body { background: var(--parede); overflow-x: clip; padding-bottom: calc(var(--radio-h) + var(--seguro-baixo)); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.mono { font-family: var(--f-mono); }
+a { color: inherit; }
+.wrap { width: min(1180px, 100% - 2rem); margin: 0 auto; }
+
+/* topo + abas */
+.topo { position: sticky; top: 0; z-index: 40; background: rgba(239,238,233,.9); backdrop-filter: blur(12px) saturate(1.3); -webkit-backdrop-filter: blur(12px) saturate(1.3); border-bottom: 2px solid var(--tinta); padding-top: var(--seguro-topo); }
+.topo-lin { display: flex; align-items: center; gap: .8rem; padding: .55rem 0; }
+.topo-marca { font-family: var(--f-marca); font-size: 1.15rem; line-height: .85; text-decoration: none; text-transform: uppercase; }
+.topo-num { font-family: var(--f-mono); font-size: .72rem; color: #555; }
+.topo-ouvir { margin-left: auto; }
+.abas { display: flex; gap: .35rem; overflow-x: auto; scrollbar-width: none; padding: 0 0 .55rem; scroll-snap-type: x proximity; }
+.abas::-webkit-scrollbar { display: none; }
+.aba-bt { flex: none; scroll-snap-align: start; font: 700 .86rem var(--f-mono); text-transform: lowercase; padding: .5rem .85rem; border-radius: 999px; border: 2px solid var(--tinta); background: #fff; cursor: pointer; position: relative; transition: background .15s, color .15s, transform .15s; }
+.aba-bt:hover { transform: translateY(-1px); }
+.aba-bt[aria-selected="true"] { background: var(--tinta); color: #fff; }
+.aba-bt .eq { display: none; }
+.aba-bt.tocando .eq { display: inline-flex; }
+
+/* botões */
+.bt { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font: 700 .95rem var(--f-texto); padding: .75rem 1.2rem; border-radius: 999px; border: 2px solid var(--tinta); background: var(--tinta); color: #fff; text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.bt:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--roxo); }
+.bt.roxo { background: var(--roxo); border-color: var(--roxo); }
+.bt.claro { background: #fff; color: var(--tinta); border-color: var(--tinta); }
+.bt.zap { background: #1faa59; border-color: #1faa59; }
+.bt.peq { font-size: .82rem; padding: .5rem .9rem; }
+
+/* equalizador (anima quando a voz está tocando) */
+.eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.eq i { width: 3px; height: 30%; background: currentColor; border-radius: 2px; }
+.bt .eq { display: none; } .bt.tocando .eq { display: inline-flex; }
+.tocando .eq i, .radio.tocando .eq i { animation: eq .8s ease-in-out infinite alternate; }
+.eq i:nth-child(2) { animation-delay: -.3s !important; } .eq i:nth-child(3) { animation-delay: -.55s !important; } .eq i:nth-child(4) { animation-delay: -.15s !important; }
+@keyframes eq { from { height: 20%; } to { height: 100%; } }
+
+/* seções (abas) */
+.aba { display: none; padding: 2.2rem 0 4rem; }
+.aba.ativa { display: block; animation: entra .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes entra { from { opacity: 0; transform: translateY(14px); } }
+.cab { display: grid; gap: .7rem; margin-bottom: 1.8rem; max-width: 820px; }
+.cab .num { font: 700 .85rem var(--f-mono); color: var(--roxo); letter-spacing: .08em; }
+.cab h2 { font: 400 clamp(2.4rem, 7vw, 4.6rem)/.92 var(--f-titulo); text-transform: uppercase; margin: 0; }
+.cab p { font-size: clamp(1.05rem, 2.2vw, 1.3rem); margin: 0; max-width: 720px; }
+.risco { width: 180px; height: 9px; border-radius: 6px; background: var(--roxo); rotate: -2deg; }
+.ouvir-parte { justify-self: start; }
+.cab-bts { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-start; }
+.acesso { display: flex; flex-wrap: wrap; gap: .6rem; }
+.acesso-bt { flex-direction: column; align-items: flex-start; gap: .1rem; border-radius: 16px; text-align: left; }
+.acesso-topo .acesso-bt { padding: .45rem 1rem; min-height: 0; }
+.acesso-bt small { font: 500 .72rem var(--f-mono); opacity: .75; }
+.testa { margin: 2rem 0 0; padding: 1.3rem; border: 2px solid var(--tinta); border-radius: 18px; background: var(--amarelo); box-shadow: 5px 5px 0 var(--tinta); display: grid; gap: .6rem; }
+.testa b { font: 400 clamp(1.6rem, 4vw, 2.2rem)/1 var(--f-titulo); text-transform: uppercase; }
+.testa p { margin: 0; }
+.testa .acesso-bt { font-size: 1.05rem; padding: .85rem 1.3rem; }
+
+/* destaque do que a voz está falando */
+.foco { transition: box-shadow .3s, transform .3s, outline-color .3s; outline: 3px solid transparent; outline-offset: 4px; }
+.falando { outline-color: var(--roxo); box-shadow: 8px 8px 0 var(--roxo) !important; transform: translate(-3px, -3px); }
+.falando::after { content: "🔊"; position: absolute; top: -14px; right: -10px; font-size: 1.2rem; background: var(--amarelo); border: 2px solid var(--tinta); border-radius: 999px; padding: .1rem .35rem; animation: pula .6s ease-in-out infinite alternate; z-index: 3; }
+@keyframes pula { to { transform: translateY(-4px) rotate(6deg); } }
+
+/* ------- começo ------- */
+.hero { position: relative; overflow-x: clip; display: grid; gap: 1.4rem; padding: 1.4rem 0 1rem; }
+.hero-kicker { font: 700 .82rem var(--f-mono); letter-spacing: .1em; color: var(--roxo); }
+.hero h1 { margin: 0; font: 400 clamp(3.4rem, 13vw, 8.5rem)/.84 var(--f-marca); text-transform: uppercase; }
+.hero h1 span { display: block; animation: spray .9s cubic-bezier(.2,.8,.2,1) both; }
+.hero h1 span + span { animation-delay: .18s; }
+@keyframes spray { from { opacity: 0; filter: blur(14px); transform: scale(1.08) translateY(6px); letter-spacing: .1em; } }
+.hero-frase { font: 400 clamp(1.3rem, 3.6vw, 2.1rem)/1.15 var(--f-titulo); text-transform: uppercase; margin: 0; max-width: 820px; }
+.hero-frase mark { background: var(--tinta); color: var(--parede); padding: 0 .2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hero-para { margin: 0; font-size: .95rem; color: #444; }
+.hero-mural { position: absolute; z-index: -1; right: -18%; top: -10%; width: min(780px, 90vw); aspect-ratio: 1; opacity: .12; border-radius: 50%; animation: girar 140s linear infinite;
+  background: repeating-conic-gradient(from 0deg, var(--tinta) 0 2deg, transparent 2deg 9deg), radial-gradient(circle, transparent 30%, var(--tinta) 31% 32%, transparent 33% 52%, var(--tinta) 53% 54%, transparent 55%); }
+@keyframes girar { to { rotate: 360deg; } }
+.tags { display: flex; flex-wrap: wrap; gap: .6rem; }
+.tag { font: 700 .85rem var(--f-mono); padding: .45rem .8rem; border: 2px solid var(--tinta); border-radius: 10px; box-shadow: 3px 3px 0 var(--tinta); background: #fff; rotate: var(--r, -1deg); animation: tapa .5s calc(var(--n) * .08s + .5s) cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes tapa { from { opacity: 0; transform: scale(1.6) rotate(8deg); } }
+.tag.a { background: var(--amarelo); } .tag.r { background: var(--roxo); color: #fff; } .tag.o { background: var(--oliva-claro); } .tag.p { background: var(--tinta); color: #fff; }
+
+.ouvir-grande { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: .6rem 0 0; padding: 1rem 1.2rem; background: var(--tinta); color: #fff; border-radius: 18px; box-shadow: 6px 6px 0 var(--roxo); }
+.ouvir-grande .bt { background: var(--roxo); border-color: var(--roxo); font-size: 1.05rem; }
+.ouvir-grande p { margin: 0; flex: 1 1 260px; font-size: .95rem; color: #ddd; }
+.ouvir-grande b { color: #fff; }
+
+.botoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 2rem 0 0; position: relative; }
+.porta { position: relative; display: grid; grid-template-rows: auto 1fr; text-decoration: none; background: #fff; border: 2px solid var(--tinta); border-radius: 18px; overflow: hidden; box-shadow: 5px 5px 0 var(--tinta); transition: transform .2s, box-shadow .2s; }
+.porta:hover { transform: translate(-3px, -3px) rotate(-.5deg); box-shadow: 9px 9px 0 var(--roxo); }
+.porta-img { position: relative; aspect-ratio: 16/10; overflow: hidden; background: var(--grafite); }
+.porta-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s; }
+.porta:hover .porta-img img { transform: scale(1.05); }
+.porta-num { position: absolute; left: .7rem; top: .7rem; font: 700 .78rem var(--f-mono); background: var(--amarelo); border: 2px solid var(--tinta); border-radius: 8px; padding: .15rem .45rem; }
+.porta-txt { padding: .9rem 1rem 1.1rem; display: grid; gap: .3rem; align-content: start; }
+.porta-txt b { font: 400 1.6rem/1 var(--f-titulo); text-transform: uppercase; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.porta-txt b::after { content: "↗"; font-family: var(--f-texto); font-size: 1.3rem; transition: transform .2s; }
+.porta:hover .porta-txt b::after { transform: translate(3px, -3px); }
+.porta-txt span { font-size: .9rem; color: #444; }
+.porta-txt small { font: 700 .72rem var(--f-mono); color: var(--roxo); }
+.porta.destaque { background: var(--roxo); color: #fff; }
+.porta.destaque .porta-txt span { color: #eee; } .porta.destaque .porta-txt small { color: var(--amarelo); }
+.dica-pin { margin: .8rem 0 0; font: .8rem var(--f-mono); color: #555; }
+
+.video-box { position: relative; margin: 2.6rem 0 0; display: grid; gap: .8rem; }
+.video-box h3, .bloco-t { font: 400 clamp(1.6rem, 4vw, 2.4rem)/1 var(--f-titulo); text-transform: uppercase; margin: 0; }
+.video-box video { width: 100%; border-radius: 18px; border: 2px solid var(--tinta); box-shadow: 6px 6px 0 var(--tinta); background: var(--tinta); aspect-ratio: 16/9; }
+.video-box p { margin: 0; font-size: .9rem; color: #555; }
+
+.numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .8rem; margin: 2.6rem 0 0; }
+.numero { background: #fff; border: 2px solid var(--tinta); border-radius: 16px; padding: 1rem; display: grid; gap: .2rem; }
+.numero b { font: 400 2.6rem/1 var(--f-titulo); }
+.numero span { font-size: .85rem; color: #444; }
+.numero:nth-child(2) b { color: var(--roxo); } .numero:nth-child(4) b { color: var(--musgo); }
+
+/* ------- cartões ------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.card { position: relative; background: #fff; border: 2px solid var(--tinta); border-radius: 16px; padding: 1.1rem 1.1rem 1.2rem; display: grid; gap: .35rem; align-content: start; box-shadow: 4px 4px 0 var(--tinta); }
+.card .ic { font-size: 1.8rem; line-height: 1; }
+.card b { font-size: 1.12rem; }
+.card p { margin: 0; font-size: .94rem; color: #333; }
+
+/* galeria de telas */
+.galeria { margin: 2.2rem 0 0; display: grid; gap: .8rem; }
+.trilho { display: flex; gap: 1rem; overflow-x: auto; padding: .6rem .2rem 1.2rem; scroll-snap-type: x mandatory; }
+.trilho figure { flex: none; margin: 0; scroll-snap-align: start; display: grid; gap: .5rem; }
+.trilho img { border: 2px solid var(--tinta); border-radius: 14px; box-shadow: 4px 4px 0 var(--tinta); background: #fff; cursor: zoom-in; transition: transform .2s; }
+.trilho img:hover { transform: rotate(-1deg) scale(1.02); }
+.trilho .pc img { height: clamp(200px, 34vw, 360px); width: auto; aspect-ratio: 16/9; object-fit: cover; object-position: top; }
+.trilho .cel img { height: clamp(320px, 52vw, 520px); width: auto; aspect-ratio: 390/844; object-fit: cover; object-position: top; border-radius: 26px; }
+.trilho figcaption { font: .78rem var(--f-mono); color: #555; max-width: 280px; }
+.dica-trilho { font: .78rem var(--f-mono); color: #666; margin: 0; }
+
+/* ------- comparação ------- */
+.tabela-box { position: relative; overflow-x: auto; border: 2px solid var(--tinta); border-radius: 16px; background: #fff; box-shadow: 4px 4px 0 var(--tinta); }
+table { border-collapse: collapse; width: 100%; min-width: 680px; font-size: .92rem; }
+th, td { text-align: left; padding: .8rem .9rem; border-bottom: 1px solid var(--cinza-claro); vertical-align: top; }
+thead th { font: 700 .8rem var(--f-mono); text-transform: uppercase; letter-spacing: .04em; background: var(--parede-2); }
+thead th.nos { background: var(--roxo); color: #fff; }
+td.nos { background: rgba(110,60,240,.07); font-weight: 600; }
+td.nos::before { content: "✔ "; color: var(--verde); }
+tbody tr:last-child td { border-bottom: 0; }
+th[scope=row] { font-weight: 700; width: 22%; }
+.fonte { font: .74rem var(--f-mono); color: #666; margin: .7rem 0 0; }
+.justo { position: relative; margin: 1.6rem 0 0; padding: 1.2rem 1.3rem; border: 2px dashed var(--tinta); border-radius: 16px; background: #fffbe6; display: grid; gap: .4rem; }
+.justo b { font: 400 1.4rem var(--f-titulo); text-transform: uppercase; }
+.justo p { margin: 0; }
+
+/* simulador */
+.simula { margin: 1.6rem 0 0; padding: 1.2rem 1.3rem; border: 2px solid var(--tinta); border-radius: 16px; background: var(--tinta); color: #fff; display: grid; gap: .9rem; box-shadow: 5px 5px 0 var(--roxo); }
+.simula label { font-weight: 600; display: grid; gap: .5rem; }
+.simula input[type=range] { width: 100%; accent-color: var(--roxo-claro); }
+.simula .val { font: 400 2rem var(--f-titulo); color: var(--amarelo); }
+.sim-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; }
+.sim-res div { background: var(--grafite-2); border-radius: 12px; padding: .8rem 1rem; display: grid; gap: .2rem; }
+.sim-res div.nos { background: var(--roxo); }
+.sim-res b { font: 400 1.9rem/1 var(--f-titulo); }
+.sim-res small { color: #ccc; font-size: .8rem; }
+.sim-res div.nos small { color: #eee; }
+.simula p { margin: 0; font-size: .82rem; color: #bbb; }
+
+/* ------- investimento ------- */
+.preco-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+.preco { position: relative; background: #fff; border: 2px solid var(--tinta); border-radius: 18px; padding: 1.3rem; display: grid; gap: .5rem; align-content: start; box-shadow: 5px 5px 0 var(--tinta); }
+.preco.forte { background: var(--tinta); color: #fff; box-shadow: 5px 5px 0 var(--roxo); }
+.preco .rot { font: 700 .78rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--roxo); }
+.preco.forte .rot { color: var(--roxo-claro); }
+.preco .de { font-size: .95rem; color: #777; } .preco .de s { text-decoration-thickness: 2px; }
+.preco.forte .de { color: #aaa; }
+.preco .por { font: 400 clamp(3rem, 8vw, 4.4rem)/.9 var(--f-titulo); }
+.preco .por small { font-size: .4em; }
+.preco .extra { font-weight: 600; }
+.preco .extra mark { background: var(--amarelo); color: var(--tinta); padding: 0 .3em; border-radius: 4px; }
+.preco ul { margin: .4rem 0 0; padding-left: 1.1rem; display: grid; gap: .35rem; font-size: .92rem; }
+.preco .carimbo { position: absolute; right: 1rem; top: -14px; font: 400 1.1rem var(--f-marca); background: var(--amarelo); color: var(--tinta); border: 2px solid var(--tinta); border-radius: 8px; padding: .1rem .5rem; rotate: 4deg; }
+.formas { margin: 1.6rem 0 0; }
+.formas table { min-width: 0; }
+.formas td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+.ano { margin: 1.2rem 0 0; padding: 1rem 1.2rem; border-radius: 14px; background: var(--oliva-claro); border: 2px solid var(--tinta); font-size: .95rem; }
+.opcionais { margin: 1.6rem 0 0; display: grid; gap: .6rem; }
+.op { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; background: #fff; border: 2px solid var(--tinta); border-radius: 12px; font-size: .92rem; }
+.op b:last-child { white-space: nowrap; }
+.regras { margin: 1.4rem 0 0; font-size: .9rem; color: #333; display: grid; gap: .4rem; }
+.regras p { margin: 0; }
+.contra { position: relative; margin: 1.8rem 0 0; padding: 1.3rem; border: 2px dashed var(--roxo); border-radius: 18px; background: #fff; display: grid; gap: .8rem; }
+.contra h3 { margin: 0; font: 400 1.6rem var(--f-titulo); text-transform: uppercase; }
+.contra p { margin: 0; }
+.contra-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .7rem; }
+.contra label { display: grid; gap: .3rem; font: 700 .75rem var(--f-mono); text-transform: uppercase; color: #555; }
+.contra input, .contra textarea { font: 1rem var(--f-texto); padding: .65rem .8rem; border: 2px solid var(--tinta); border-radius: 10px; background: var(--parede); color: var(--tinta); width: 100%; }
+.contra textarea { min-height: 70px; resize: vertical; }
+
+/* ------- próximos passos ------- */
+.linha { position: relative; display: grid; gap: 0; counter-reset: passo; }
+.passo { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 1rem; padding: 0 0 1.6rem; }
+.passo::before { counter-increment: passo; content: counter(passo); width: 52px; height: 52px; border-radius: 50%; background: var(--tinta); color: #fff; display: grid; place-items: center; font: 400 1.6rem var(--f-titulo); border: 3px solid var(--parede); box-shadow: 0 0 0 2px var(--tinta); z-index: 1; }
+.passo::after { content: ""; position: absolute; left: 25px; top: 52px; bottom: 0; width: 3px; background: var(--tinta); }
+.passo:last-child::after { display: none; }
+.passo:last-child::before { background: var(--roxo); }
+.passo div { display: grid; gap: .2rem; padding-top: .3rem; }
+.passo b { font-size: 1.15rem; } .passo small { font: 700 .75rem var(--f-mono); color: var(--roxo); }
+.passo p { margin: 0; color: #333; }
+.precisa { margin: 1.2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .6rem; }
+.precisa label { display: flex; gap: .6rem; align-items: center; background: #fff; border: 2px solid var(--tinta); border-radius: 12px; padding: .7rem .9rem; cursor: pointer; font-size: .92rem; }
+.precisa input { width: 20px; height: 20px; accent-color: var(--roxo); flex: none; }
+.precisa label:has(input:checked) { background: #e9ffe9; }
+.aceite { position: relative; margin: 2rem 0 0; padding: 1.6rem 1.4rem; background: var(--tinta); color: #fff; border-radius: 20px; box-shadow: 6px 6px 0 var(--roxo); display: grid; gap: 1rem; }
+.aceite h3 { margin: 0; font: 400 clamp(2.2rem, 7vw, 4rem)/.9 var(--f-marca); text-transform: uppercase; }
+.aceite p { margin: 0; color: #ddd; }
+.aceite .bts { display: flex; flex-wrap: wrap; gap: .7rem; }
+.assina { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; margin-top: .6rem; }
+.assina div { border-top: 2px solid #777; padding-top: .4rem; font-size: .82rem; color: #bbb; }
+
+.rodape { border-top: 2px solid var(--tinta); padding: 1.6rem 0 2.4rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; font-size: .85rem; }
+.rodape img { height: 30px; }
+.rodape-nav { display: flex; gap: .6rem; }
+
+/* rádio (player fixo de baixo) */
+.radio { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--tinta); color: #fff; border-top: 3px solid var(--roxo); padding: .65rem 0 calc(.65rem + var(--seguro-baixo)); transform: translateY(110%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.radio.aberto { transform: none; }
+.radio-lin { display: grid; grid-template-columns: auto 1fr auto; gap: .9rem; align-items: center; }
+.radio-play { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--roxo); color: #fff; font-size: 1.3rem; cursor: pointer; display: grid; place-items: center; }
+.radio-play:hover { background: var(--roxo-claro); }
+.radio-meio { min-width: 0; display: grid; gap: .3rem; }
+.radio-quem { display: flex; align-items: center; gap: .5rem; font: 700 .72rem var(--f-mono); color: var(--roxo-claro); text-transform: uppercase; letter-spacing: .06em; }
+.radio-quem .voz { padding: .05rem .4rem; border-radius: 6px; background: var(--grafite-2); color: #fff; }
+.radio-quem .voz.b { background: var(--oliva); color: var(--tinta); }
+.radio-texto { font-size: clamp(.92rem, 2.3vw, 1.08rem); line-height: 1.35; min-height: 2.7em; }
+.radio-texto span { color: #777; transition: color .12s; }
+.radio-texto span.dito { color: #fff; }
+.radio-barra { display: flex; gap: 3px; height: 5px; }
+.radio-barra i { flex: var(--d) 1 0; background: var(--grafite-2); border-radius: 3px; overflow: hidden; cursor: pointer; position: relative; }
+.radio-barra i b { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--roxo-claro); }
+.radio-lado { display: flex; gap: .4rem; align-items: center; }
+.radio-lado button { font: 700 .78rem var(--f-mono); background: var(--grafite-2); color: #fff; border: 0; border-radius: 999px; padding: .45rem .7rem; cursor: pointer; }
+.radio-lado button:hover { background: var(--roxo); }
+@media (max-width: 640px) { .radio-lado .so-pc { display: none; } .radio-lin { gap: .5rem; } .radio-play { width: 44px; height: 44px; } .radio-lado { flex-direction: column; gap: .25rem; } .radio-lado button { padding: .3rem .55rem; } .radio-texto { font-size: .9rem; min-height: 3.9em; } }
+
+/* foto ampliada */
+.zoom { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 92vh; }
+.zoom::backdrop { background: rgba(12,12,14,.85); backdrop-filter: blur(4px); }
+.zoom img { max-width: 96vw; max-height: 92vh; border-radius: 14px; display: block; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* impressão / PDF: todas as partes, sem botões */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  body { padding: 0; background: #fff; } body::before { display: none; }
+  .topo, .radio, .ouvir-parte, .acesso, .testa, .ouvir-grande, .video-box, .galeria, .simula, .aceite .bts, .rodape-nav, .hero-mural, .dica-pin, .contra .bt { display: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .aba { display: block !important; padding: 0 0 1.2rem; break-before: auto; }
+  #aba-site, #aba-comparar, #aba-investimento, #aba-passos { break-before: page; }
+  .cab, h2, h3 { break-after: avoid; }
+  .justo, .contra, .aceite, .ano, .op, .passo, .preco, .card, tr, .precisa label { break-inside: avoid; }
+  .hero { padding-top: 0; } .hero h1 { font-size: 5.5rem; }
+  .card, .preco, .tabela-box, .porta, .numero { box-shadow: none !important; break-inside: avoid; }
+  .botoes, .numeros { grid-template-columns: repeat(4, 1fr); } .porta-img { display: none; }
+  .aceite { background: #fff; color: #000; border: 2px solid #000; box-shadow: none; } .aceite p, .assina div { color: #333; }
+  .preco.forte { background: #fff; color: #000; }
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <div class="topo-lin">
+      <a class="topo-marca" href="#inicio">Onda do<br>Estilo</a>
+      <span class="topo-num">proposta nº 002/2026</span>
+      <button class="bt roxo peq topo-ouvir" id="bt-ouvir-topo" aria-label="ouvir a proposta"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> ouvir</button>
+    </div>
+    <nav class="abas" id="abas" role="tablist" aria-label="partes da proposta"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ================= começo ================= -->
+  <section class="aba" id="aba-inicio" data-secao="inicio" role="tabpanel">
+    <div class="hero foco" id="hero">
+      <div class="hero-mural" aria-hidden="true"></div>
+      <span class="hero-kicker">PROPOSTA · SITE + SISTEMA · Nº 002/2026</span>
+      <h1><span>Onda do</span><span>Estilo</span></h1>
+      <div class="risco"></div>
+      <p class="hero-frase">a loja de Carlos Barbosa <mark>na internet</mark>, com o <mark>balcão no bolso</mark>.</p>
+      <p class="hero-para">Para a Julinha e o sócio · Onda do Estilo · Carlos Barbosa/RS · 8 de dezembro de 2026 · válida até 22/12/2026</p>
+      <div class="tags">
+        <span class="tag a" style="--n:0;--r:-2deg">no ar em 7 dias</span>
+        <span class="tag r" style="--n:1;--r:1deg">0% de taxa no pix</span>
+        <span class="tag" style="--n:2;--r:-1deg">1 estoque: loja + site</span>
+        <span class="tag o" style="--n:3;--r:2deg">bipa com a câmera</span>
+        <span class="tag p" style="--n:4;--r:-2deg">iPhone · Android · PC</span>
+      </div>
+      <div class="ouvir-grande">
+        <button class="bt" id="bt-ouvir-tudo"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> ▶ ouvir a proposta inteira</button>
+        <p><b>4 minutos</b>, com duas vozes. Ela vai trocando de aba sozinha e acende o que está sendo explicado. Ou escuta só uma parte, no botão de cada aba.</p>
+      </div>
+    </div>
+
+    <div class="botoes foco" id="botoes">
+      <a class="porta destaque" href="../index.html" target="_blank" rel="noopener">
+        <div class="porta-img"><img src="telas/site-parede.jpg" alt="" loading="lazy"><span class="porta-num">01</span></div>
+        <div class="porta-txt"><b>Site da loja</b><span>O que o cliente vê: drop, loja, sacola e Pix. Passa o mouse ou o dedo na parede.</span><small>abre numa aba nova</small></div>
+      </a>
+      <a class="porta" href="../painel.html" target="_blank" rel="noopener">
+        <div class="porta-img"><img src="telas/balcao-hoje.jpg" alt="" loading="lazy"><span class="porta-num">02</span></div>
+        <div class="porta-txt"><b>Balcão</b><span>O painel de vocês: hoje, pedidos, vender, estoque, clientes e números.</span><small>Julinha · PIN 1234</small></div>
+      </a>
+      <a class="porta" href="../painel.html#estoque/novo" target="_blank" rel="noopener">
+        <div class="porta-img"><img src="telas/cad-legenda.jpg" alt="" loading="lazy" style="object-position:center 20%"><span class="porta-num">03</span></div>
+        <div class="porta-txt"><b>Cadastrar produto</b><span>Bipa o código, fotos, grade, preço e a legenda pronta pro Instagram.</span><small>Julinha · PIN 1234</small></div>
+      </a>
+      <a class="porta" href="../painel.html#vender" target="_blank" rel="noopener">
+        <div class="porta-img"><img src="telas/cel-bipar.jpg" alt="" loading="lazy" style="object-position:center 25%"><span class="porta-num">04</span></div>
+        <div class="porta-txt"><b>Vender bipando</b><span>Toca na câmera do lado da busca e aponta pro código de barras.</span><small>Julinha · PIN 1234</small></div>
+      </a>
+    </div>
+    <p class="dica-pin">🔑 no Balcão: toca em <b>Julinha</b> e digita <b>1234</b> (o sócio é 4321). É uma demonstração: produtos reais da loja, clientes e vendas inventados. Pode mexer à vontade.</p>
+
+    <div class="video-box foco" id="video">
+      <h3>o vídeo · 1min40</h3>
+      <video id="video-el" controls preload="metadata" playsinline poster="video/capa.jpg">
+        <source src="video/onda-do-estilo.mp4" type="video/mp4">
+        <track kind="captions" srclang="pt-BR" label="Português" src="video/onda-do-estilo.vtt">
+      </video>
+      <p>Tudo gravado do sistema funcionando de verdade, sem montagem de tela. A abertura é o vídeo da própria loja.</p>
+    </div>
+
+    <div class="numeros">
+      <div class="numero"><b>7 dias</b><span>do sim ao site no ar, com os dados de vocês</span></div>
+      <div class="numero"><b>0%</b><span>de taxa do sistema nas vendas · Pix cai direto na conta da loja</span></div>
+      <div class="numero"><b>1</b><span>estoque só pra loja física e site: vendeu num, baixa no outro</span></div>
+      <div class="numero"><b>24h</b><span>vendendo, até com a loja fechada</span></div>
+    </div>
+  </section>
+
+  <!-- seções site, balcão e cadastro: montadas pelo roteiro (cartões + telas) -->
+  <section class="aba" id="aba-site" data-secao="site" role="tabpanel"></section>
+  <section class="aba" id="aba-balcao" data-secao="balcao" role="tabpanel"></section>
+  <section class="aba" id="aba-cadastro" data-secao="cadastro" role="tabpanel"></section>
+
+  <!-- ================= comparação ================= -->
+  <section class="aba" id="aba-comparar" data-secao="comparar" role="tabpanel">
+    <div class="cab-slot"></div>
+    <div class="tabela-box foco" id="tabela">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col" class="nos">Onda do Estilo (este sistema)</th><th scope="col">Genérico: loja virtual pronta + sistema de caixa</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Site</th><td class="nos">Feito pra Onda: letreiro da parede, mural, adesivos, spray. Só a Onda tem.</td><td>Tema pronto da plataforma, com o logo trocado. Igual ao de outras lojas.</td></tr>
+          <tr><th scope="row">Loja + caixa + estoque</th><td class="nos">Tudo num sistema só. Vendeu no balcão, baixa no site na hora.</td><td>Normalmente, a loja virtual numa plataforma e o caixa em outra, ligadas por integração.</td></tr>
+          <tr><th scope="row">Mensalidade</th><td class="nos">R$ 149/mês (fundador), com hospedagem, domínio, suporte e ajustes.</td><td>R$ 139 a R$ 309/mês juntando os dois (Nuvemshop Essencial R$ 79 ou Impulso R$ 189 + Bling R$ 60 a R$ 120).</td></tr>
+          <tr><th scope="row">Taxa sobre as vendas</th><td class="nos">0% do sistema. Pix direto na chave da loja, sem taxa (ou pelo Mercado Pago, que confirma sozinho, a 0,99%).</td><td>Na Nuvemshop: 2% (Essencial) ou 1% (Impulso) por venda com outro meio de pagamento, ou a taxa do Nuvem Pago (4,19% no Essencial).</td></tr>
+          <tr><th scope="row">Código de barras</th><td class="nos">A câmera do celular é o leitor. Pistola USB também funciona.</td><td>Depende do sistema de caixa e do plano.</td></tr>
+          <tr><th scope="row">Instagram</th><td class="nos">Legenda pronta no jeito da loja em cada peça, mais textos pro grupo e promoção.</td><td>Escrever na mão ou usar outra ferramenta.</td></tr>
+          <tr><th scope="row">Quem ajusta</th><td class="nos">Uma pessoa da região, no zap, que conhece a loja. 2 h de ajustes por mês inclusas.</td><td>Central de ajuda e chamados. Mudança só dentro do que o tema e os apps deixam.</td></tr>
+          <tr><th scope="row">Os dados</th><td class="nos">São da loja, com cópia de segurança. Exporta tudo quando quiser.</td><td>Ficam na plataforma. Exporta em planilha.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fonte">Preços conferidos nas páginas oficiais em 08/12/2026 (nuvemshop.com.br/planos-e-precos, plano mensal; bling.com.br/planos-e-precos, valor mensal no plano anual). Podem mudar ou estar em promoção.</p>
+
+    <div class="justo foco" id="justo">
+      <b>Sendo justo</b>
+      <p>Os sistemas prontos começam mais barato, têm aplicativo nas lojas e centenas de integrações: marketplaces, nota fiscal e transportadoras. Se um dia a Onda precisar emitir nota pelo sistema ou vender em marketplace, isso entra como funcionalidade nova, com orçamento antes. O que eles não dão é um site com a cara da loja, o estoque junto sem gambiarra e alguém daqui que atende e ajusta.</p>
+    </div>
+
+    <div class="simula" id="simula">
+      <label for="sim-v">Quanto a loja vende pelo site por mês? <span class="val" id="sim-val">R$ 8.000</span>
+        <input type="range" id="sim-v" min="1000" max="50000" step="500" value="8000"></label>
+      <div class="sim-res">
+        <div><small>genérico básico (Nuvemshop Essencial + Bling Cobalto)</small><b id="sim-g">—</b><small>R$ 139 + 2% das vendas</small></div>
+        <div><small>genérico intermediário (Impulso + Bling Titânio)</small><b id="sim-g2">—</b><small>R$ 309 + 1% das vendas</small></div>
+        <div class="nos"><small>Onda do Estilo</small><b id="sim-n">R$ 149</b><small>fixo · 0% sobre as vendas</small></div>
+      </div>
+      <p>Por mês, sem contar a taxa do cartão (Mercado Pago ou outro), que existe em qualquer sistema. Os 2% e 1% da Nuvemshop valem quando não se usa o Nuvem Pago.</p>
+    </div>
+  </section>
+
+  <!-- ================= investimento ================= -->
+  <section class="aba" id="aba-investimento" data-secao="investimento" role="tabpanel">
+    <div class="cab-slot"></div>
+    <div class="preco-grade">
+      <div class="preco forte foco" id="implantacao">
+        <span class="carimbo">fundador</span>
+        <span class="rot">implantação · uma vez</span>
+        <span class="de">de <s>R$ 8.900</s> por</span>
+        <span class="por">R$ 5.400</span>
+        <span class="extra">ou <mark>R$ 5.130 no Pix à vista</mark> (5% off)</span>
+        <ul>
+          <li>Site da loja e Balcão completos, com tudo o que tem na demonstração</li>
+          <li>Dados de verdade: produtos, preços, chave Pix, frete e endereço</li>
+          <li>Banco de dados na nuvem, login de cada um, Mercado Pago ligado</li>
+          <li>Domínio .com.br no nome da loja, colocado no ar</li>
+          <li>1 hora de treinamento na loja e 30 dias de ajustes finos sem custo</li>
+        </ul>
+      </div>
+      <div class="preco foco" id="mensalidade">
+        <span class="rot">mensalidade</span>
+        <span class="de">de <s>R$ 219</s> por</span>
+        <span class="por">R$ 149<small>/mês</small></span>
+        <span class="extra"><mark>1º mês grátis</mark> · valor fixo por 12 meses</span>
+        <ul>
+          <li>Hospedagem do site e do Balcão, banco de dados e renovação do domínio</li>
+          <li>Cópia de segurança e exportação dos dados quando quiser</li>
+          <li>Suporte no zap em dias úteis, das 9h às 18h. Fora do ar: atendimento no mesmo dia</li>
+          <li>Correção de qualquer erro do sistema, sem custo</li>
+          <li>Até 2 h por mês de ajustes: textos, fotos do site, frete, uma tela nova</li>
+          <li>0% sobre as vendas, sempre</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tabela-box formas foco" id="formas">
+      <table>
+        <thead><tr><th>Forma de pagamento da implantação</th><th>Valor</th></tr></thead>
+        <tbody>
+          <tr><td><b>Pix à vista</b>, na assinatura</td><td>R$ 5.130</td></tr>
+          <tr><td><b>Débito</b> à vista</td><td>R$ 5.400</td></tr>
+          <tr><td><b>Crédito em até 3×</b> sem acréscimo</td><td>3 × R$ 1.800</td></tr>
+          <tr><td><b>Crédito em até 10×</b>, com a taxa da maquininha por conta de quem parcela</td><td>R$ 5.400 + taxa</td></tr>
+          <tr><td><b>Entrada + parcelas</b> no Pix: 40% na assinatura e o resto em 3 meses</td><td>R$ 2.160 + 3 × R$ 1.080</td></tr>
+          <tr><td><b>A combinar</b>: outra forma ou outro calendário, escrito no contrato</td><td>a combinar</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ano">📅 <b>No primeiro ano:</b> R$ 5.400 + 11 × R$ 149 = <b>R$ 7.039</b>, contra R$ 11.528 pela tabela. São <b>R$ 4.489 a menos</b>, porque a Onda é a loja fundadora deste sistema. A mensalidade pode ser paga no Pix ou no cartão, e vence todo dia 10.</p>
+
+    <div class="opcionais">
+      <h3 class="bloco-t">opcionais, só se quiserem</h3>
+      <div class="op"><span>Legenda com inteligência artificial: escreve olhando a foto da peça</span><b>+ R$ 39/mês</b></div>
+      <div class="op"><span>Funcionalidade nova além das 2 h do mês, com orçamento antes</span><b>R$ 100/hora</b></div>
+      <div class="op"><span>Nota fiscal pelo sistema, marketplaces, outra loja ou outro ponto de venda</span><b>sob orçamento</b></div>
+      <div class="op"><span>Mais pessoas da equipe no Balcão</span><b>sem custo</b></div>
+    </div>
+    <div class="regras">
+      <p>• Permanência mínima de 6 meses, por causa do desconto de fundador. Depois, cancela quando quiser, com 30 dias de aviso e sem multa.</p>
+      <p>• O domínio fica no nome da loja e os dados são da loja: no cancelamento, vocês levam tudo exportado.</p>
+      <p>• Depois de 12 meses, opção de comprar o código do sistema por R$ 3.000 e hospedar por conta própria.</p>
+      <p>• As taxas do Mercado Pago (cartão) e da maquininha são cobradas por eles, direto da loja, como em qualquer sistema.</p>
+      <p>• O plano do banco de dados aguenta milhares de peças e fotos. Se um dia a loja passar desse limite, o custo do plano maior do servidor (US$ 25/mês) é repassado, sempre com aviso antes.</p>
+    </div>
+
+    <div class="contra foco" id="contra">
+      <h3>Os valores estão abertos à conversa</h3>
+      <p>Se o valor ou a forma não couberem agora, façam a contraproposta. A gente ajusta até ficar bom pros dois, e o que for combinado vai pro contrato.</p>
+      <div class="contra-campos">
+        <label>implantação (R$)<input id="ct-imp" inputmode="decimal" placeholder="ex.: 5.000"></label>
+        <label>mensalidade (R$)<input id="ct-men" inputmode="decimal" placeholder="ex.: 149"></label>
+        <label>forma de pagamento<input id="ct-forma" placeholder="ex.: entrada + 4×"></label>
+      </div>
+      <label>observação<textarea id="ct-obs" placeholder="o que mais precisa caber"></textarea></label>
+      <div><button class="bt zap" id="ct-mandar">mandar a contraproposta no zap</button></div>
+    </div>
+  </section>
+
+  <!-- ================= próximos passos ================= -->
+  <section class="aba" id="aba-passos" data-secao="passos" role="tabpanel">
+    <div class="cab-slot"></div>
+    <div class="linha foco" id="linha">
+      <div class="passo"><div><small>dia 0</small><b>Aceite</b><p>Assinatura do contrato e pagamento (ou a entrada, como for combinado).</p></div></div>
+      <div class="passo"><div><small>dia 0 a 1</small><b>Os dados da loja</b><p>Chave Pix, endereço, horário, preços conferidos, e-mail da loja e o nome do domínio.</p></div></div>
+      <div class="passo"><div><small>dias 1 a 4</small><b>Ligar tudo</b><p>Banco na nuvem, Mercado Pago, domínio e os dados de vocês no sistema.</p></div></div>
+      <div class="passo"><div><small>dias 5 e 6</small><b>Vocês testam</b><p>Compra de teste no site, venda bipando no balcão, cadastro de uma peça nova.</p></div></div>
+      <div class="passo"><div><small>até o dia 7</small><b>No ar + treinamento</b><p>Uma hora na loja. O link entra na bio do Instagram. Depois, 30 dias de ajustes finos sem custo.</p></div></div>
+    </div>
+    <h3 class="bloco-t" style="margin-top:1.4rem">o que precisamos de vocês</h3>
+    <div class="precisa" id="precisa">
+      <label><input type="checkbox" data-k="pix"> chave Pix da loja</label>
+      <label><input type="checkbox" data-k="end"> endereço, CEP e horário</label>
+      <label><input type="checkbox" data-k="preco"> preços conferidos das peças</label>
+      <label><input type="checkbox" data-k="email"> e-mail da loja (Mercado Pago e banco)</label>
+      <label><input type="checkbox" data-k="dom"> nome do domínio (ex.: ondadoestilo.com.br)</label>
+      <label><input type="checkbox" data-k="frete"> valores de frete e entrega</label>
+    </div>
+
+    <div class="aceite foco" id="aceite">
+      <h3>Bora colocar a Onda no ar?</h3>
+      <p>Aceito esta proposta, com a forma de pagamento combinada. Os detalhes ficam no contrato de prestação de serviços.</p>
+      <div class="bts">
+        <a class="bt zap" id="bt-bora" target="_blank" rel="noopener">✔ bora! chamar no zap</a>
+        <button class="bt claro" onclick="print()">salvar em PDF / imprimir</button>
+      </div>
+      <div class="assina"><div>Onda do Estilo · Julinha e sócio<br>data: ___/___/2026</div><div>Ingrana · Tobias Quatrin<br>data: ___/___/2026</div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap rodape">
+  <img src="img/ingrana-logo.svg" alt="Ingrana">
+  <span>Ingrana · sistemas que se encaixam · contato@ingrana.com.br · (54) 99906-9808</span>
+  <nav class="rodape-nav"><button class="bt claro peq" data-ant>← anterior</button><button class="bt peq" data-prox>próxima →</button></nav>
+</footer>
+
+<!-- rádio: a proposta falada -->
+<div class="radio" id="radio" aria-label="player da proposta">
+  <div class="wrap radio-lin">
+    <button class="radio-play" id="r-play" aria-label="tocar">▶</button>
+    <div class="radio-meio">
+      <div class="radio-quem"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="r-aba">—</span><span class="voz" id="r-voz">—</span></div>
+      <div class="radio-texto" id="r-texto" aria-live="polite"></div>
+      <div class="radio-barra" id="r-barra"></div>
+    </div>
+    <div class="radio-lado">
+      <button id="r-ant" class="so-pc" aria-label="parte anterior">⏮</button>
+      <button id="r-prox" aria-label="próxima parte">⏭</button>
+      <button id="r-vel" aria-label="velocidade">1×</button>
+      <button id="r-fechar" aria-label="fechar o player">✕</button>
+    </div>
+  </div>
+</div>
+<dialog class="zoom" id="zoom"><img alt=""></dialog>
+
+<script src="roteiro.js"></script>
+<script src="audio/tempos.js"></script>
+<script>
+(() => {
+  const R = window.ROTEIRO, T = window.TEMPOS || {};
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const SECOES = R.secoes.map((s) => s.id);
+  const sec = (id) => R.secoes.find((s) => s.id === id);
+  const ZAP = "5554999069808";
+
+  /* telas de cada parte (fotos tiradas do sistema funcionando) */
+  const TELAS = {
+    site: [["pc", "site-parede", "a parede: o cliente pinta com spray"], ["pc", "site-drop", "o drop anda de lado na rolagem"], ["pc", "site-produto", "a peça, com tamanho e Pix"], ["pc", "site-sacola", "a sacola, com frete grátis liberado"], ["cel", "cel-loja", "no celular"], ["cel", "cel-pagamento", "checkout em 3 passos"], ["cel", "cel-pix", "Pix com QR e contagem"]],
+    balcao: [["pc", "balcao-hoje", "Hoje: a loja numa tela"], ["cel", "cel-venda", "venda no celular"], ["cel", "etiquetas", "etiquetas pra imprimir"]],
+    cadastro: [["cel", "cel-bipar", "a câmera lendo o código"], ["cel", "cad-codigo", "1 · código"], ["cel", "cad-fotos", "2 · fotos"], ["cel", "cad-tamanhos", "3 · grade"], ["cel", "cad-preco", "4 · preço"], ["cel", "cad-legenda", "5 · legenda"], ["cel", "cad-conferir", "6 · conferir"], ["cel", "cad-no-ar", "7 · no ar!"]],
+  };
+
+  /* botões pra abrir o sistema de verdade em cada parte */
+  const ACESSO = {
+    site: [["../index.html", "🛍️ abrir o site da loja", "passa o dedo na parede e põe uma peça na sacola"]],
+    balcao: [["../painel.html", "🧾 abrir o Balcão", "toca em Julinha e digita o PIN 1234"]],
+    cadastro: [["../painel.html#estoque/novo", "📸 cadastrar um produto", "PIN 1234 · usa a câmera em qualquer código de barras"], ["../painel.html#vender", "💸 vender bipando", "PIN 1234 · toca na câmera do lado da busca"]],
+  };
+  const acesso = (id, onde) => ACESSO[id] ? `<div class="acesso acesso-${onde}">${ACESSO[id].map(([h, r, d]) => `<a class="bt ${onde === "fim" ? "roxo" : "claro"} acesso-bt" href="${h}" target="_blank" rel="noopener"><span>${r} ↗</span><small>${d}</small></a>`).join("")}</div>` : "";
+
+  /* monta as abas e os cabeçalhos */
+  $("#abas").innerHTML = R.secoes.map((s, i) => `<button class="aba-bt" role="tab" data-aba="${s.id}" aria-selected="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> ${String(i).padStart(2, "0")} ${esc(s.aba)}</button>`).join("");
+  const cabecalho = (s, i) => `<div class="cab"><span class="num">${String(i).padStart(2, "0")} · ${esc(s.aba).toUpperCase()}</span><h2>${esc(s.titulo)}</h2><div class="risco"></div><p>${esc(s.chamada)}</p>
+    <div class="cab-bts"><button class="bt roxo peq ouvir-parte" data-ouvir="${s.id}"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> ▶ ouvir esta parte · ${Math.round(((T[s.id] || []).at(-1) || { f: 30 }).f)} s</button>${acesso(s.id, "topo")}</div></div>`;
+  R.secoes.forEach((s, i) => {
+    const el = $(`#aba-${s.id}`); if (!el || !s.titulo) return;
+    if (s.cards) {
+      el.innerHTML = cabecalho(s, i) + `<div class="cards">${s.cards.map((c) => `<div class="card foco" id="${c.id}"><span class="ic">${c.ic}</span><b>${esc(c.t)}</b><p>${esc(c.d)}</p></div>`).join("")}</div>` +
+        (TELAS[s.id] ? `<div class="galeria"><h3 class="bloco-t">as telas</h3><p class="dica-trilho">arrasta pro lado · toca pra ampliar</p><div class="trilho">${TELAS[s.id].map(([t, f, l]) => `<figure class="${t}"><img src="telas/${f}.jpg" alt="${esc(l)}" loading="lazy"><figcaption>${esc(l)}</figcaption></figure>`).join("")}</div></div>` : "") +
+        (ACESSO[s.id] ? `<div class="testa"><b>agora testa tu 👇</b><p>É o sistema funcionando de verdade, com as peças da loja. Pode mexer à vontade: é uma demonstração, nada vai pro ar.</p>${acesso(s.id, "fim")}</div>` : "");
+    } else $(".cab-slot", el).outerHTML = cabecalho(s, i);
+  });
+
+  /* navegação entre abas */
+  let abaAtual = null;
+  function ir(id, { rolar = true } = {}) {
+    if (!SECOES.includes(id)) id = "inicio";
+    if (id === abaAtual) return;
+    const troca = () => {
+      $$(".aba").forEach((a) => a.classList.toggle("ativa", a.dataset.secao === id));
+      $$(".aba-bt").forEach((b) => b.setAttribute("aria-selected", b.dataset.aba === id));
+      const bt = $(`.aba-bt[data-aba="${id}"]`); bt && bt.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+      abaAtual = id;
+      if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id);
+      if (rolar) scrollTo(0, 0);
+      const i = SECOES.indexOf(id);
+      $("[data-ant]").disabled = i === 0; $("[data-prox]").disabled = i === SECOES.length - 1;
+    };
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const vt = document.startViewTransition(troca); [vt.ready, vt.finished, vt.updateCallbackDone].forEach((x) => x && x.catch(() => {})); } else troca();
+  }
+  $("#abas").addEventListener("click", (e) => { const b = e.target.closest("[data-aba]"); if (b) ir(b.dataset.aba); });
+  $("[data-ant]").onclick = () => ir(SECOES[Math.max(0, SECOES.indexOf(abaAtual) - 1)]);
+  $("[data-prox]").onclick = () => ir(SECOES[Math.min(SECOES.length - 1, SECOES.indexOf(abaAtual) + 1)]);
+  addEventListener("hashchange", () => ir(location.hash.slice(1)));
+  ir(location.hash.slice(1) || "inicio", { rolar: false });
+
+  /* ===== rádio: a proposta falada, com legenda e destaque ao vivo ===== */
+  const audio = new Audio(); audio.preload = "auto";
+  let tocandoSec = null, tudo = false, falaAtual = -1, vel = 1;
+  const radio = $("#radio");
+  const abrirRadio = () => { radio.classList.add("aberto"); document.documentElement.style.setProperty("--radio-h", radio.offsetHeight + "px"); };
+  function marcarTocando(on) {
+    radio.classList.toggle("tocando", on);
+    $("#r-play").textContent = on ? "❚❚" : "▶"; $("#r-play").setAttribute("aria-label", on ? "pausar" : "tocar");
+    $$(".aba-bt").forEach((b) => b.classList.toggle("tocando", on && b.dataset.aba === tocandoSec));
+    $$("[data-ouvir]").forEach((b) => b.classList.toggle("tocando", on && b.dataset.ouvir === tocandoSec));
+    $("#bt-ouvir-tudo").classList.toggle("tocando", on && tudo); $("#bt-ouvir-topo").classList.toggle("tocando", on);
+  }
+  function pintarBarra() {
+    const ts = T[tocandoSec] || [];
+    $("#r-barra").innerHTML = ts.map((t, i) => `<i style="--d:${(t.f - t.i).toFixed(2)}" data-i="${i}"><b></b></i>`).join("");
+  }
+  function tocar(id, { seguir = false, de = 0 } = {}) {
+    tudo = seguir; tocandoSec = id; falaAtual = -1;
+    ir(id);
+    audio.src = `audio/${id}.mp3`; audio.playbackRate = vel; audio.currentTime = de;
+    $("#r-aba").textContent = `${String(SECOES.indexOf(id)).padStart(2, "0")} · ${sec(id).aba}`;
+    pintarBarra(); abrirRadio();
+    audio.play().catch(() => marcarTocando(false));
+  }
+  function limparFoco() { $$(".falando").forEach((e) => e.classList.remove("falando")); }
+  audio.addEventListener("play", () => marcarTocando(true));
+  audio.addEventListener("pause", () => marcarTocando(false));
+  audio.addEventListener("timeupdate", () => {
+    const ts = T[tocandoSec] || [], t = audio.currentTime, s = sec(tocandoSec);
+    let i = ts.findIndex((x) => t < x.f + 0.16); if (i < 0) i = ts.length - 1;
+    if (i !== falaAtual) {
+      falaAtual = i; const f = s.falas[i];
+      $("#r-texto").innerHTML = f.t.split(" ").map((w) => `<span>${esc(w)} </span>`).join("");
+      $("#r-voz").textContent = f.v === "a" ? "voz 1" : "voz 2"; $("#r-voz").className = "voz " + f.v;
+      limparFoco();
+      const alvo = f.foco && $(f.foco);
+      if (alvo && !audio.paused) {
+        alvo.classList.add("falando");
+        const r = alvo.getBoundingClientRect(), topo = $(".topo").offsetHeight, baixo = innerHeight - radio.offsetHeight;
+        if (r.top < topo || r.bottom > baixo) alvo.scrollIntoView({ behavior: "smooth", block: r.height > baixo - topo ? "start" : "center" });
+      }
+    }
+    // palavra por palavra, proporcional às letras
+    const x = ts[i]; if (!x) return;
+    const prog = Math.min(1, Math.max(0, (t - x.i) / (x.f - x.i)));
+    const spans = $$("#r-texto span"), tot = spans.reduce((a, s) => a + s.textContent.length, 0);
+    let acc = 0; spans.forEach((sp) => { acc += sp.textContent.length; sp.classList.toggle("dito", acc / tot <= prog + 0.02); });
+    $$("#r-barra i").forEach((b, k) => { b.firstChild.style.width = k < i ? "100%" : k > i ? "0" : prog * 100 + "%"; });
+  });
+  audio.addEventListener("ended", () => {
+    limparFoco(); marcarTocando(false);
+    const k = SECOES.indexOf(tocandoSec);
+    if (tudo && k < SECOES.length - 1) setTimeout(() => tocar(SECOES[k + 1], { seguir: true }), 700);
+    else { tudo = false; $("#r-texto").textContent = "fim 🤙 · quer ouvir de novo? toca no ▶"; }
+  });
+  $("#r-barra").addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) { audio.currentTime = T[tocandoSec][+b.dataset.i].i; audio.paused && audio.play(); } });
+  $("#r-play").onclick = () => { if (!tocandoSec) return tocar(abaAtual, { seguir: true }); audio.paused ? (audio.ended ? tocar(tocandoSec, { seguir: tudo }) : audio.play()) : audio.pause(); };
+  $("#r-prox").onclick = () => { const k = SECOES.indexOf(tocandoSec || abaAtual); if (k < SECOES.length - 1) tocar(SECOES[k + 1], { seguir: tudo }); };
+  $("#r-ant").onclick = () => { const k = SECOES.indexOf(tocandoSec || abaAtual); if (k > 0) tocar(SECOES[k - 1], { seguir: tudo }); };
+  $("#r-vel").onclick = () => { vel = vel === 1 ? 1.25 : vel === 1.25 ? 1.5 : 1; audio.playbackRate = vel; $("#r-vel").textContent = vel + "×"; };
+  $("#r-fechar").onclick = () => { audio.pause(); limparFoco(); radio.classList.remove("aberto"); document.documentElement.style.setProperty("--radio-h", "0px"); };
+  $("#bt-ouvir-tudo").onclick = () => tudo && !audio.paused ? audio.pause() : tocar("inicio", { seguir: true });
+  $("#bt-ouvir-topo").onclick = () => { if (tocandoSec && !audio.paused) audio.pause(); else if (tocandoSec && !audio.ended && audio.currentTime > 0) audio.play(); else tocar(abaAtual, { seguir: true }); };
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-ouvir]"); if (!b) return; (tocandoSec === b.dataset.ouvir && !audio.paused) ? audio.pause() : tocar(b.dataset.ouvir); });
+  // o vídeo e a voz não tocam ao mesmo tempo
+  const video = $("#video-el");
+  video.addEventListener("play", () => audio.pause());
+  audio.addEventListener("play", () => video.pause());
+  addEventListener("keydown", (e) => {
+    if (e.target.closest("input, textarea, video")) return;
+    if (e.key === " " && tocandoSec) { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+    if (e.key === "ArrowRight") $("[data-prox]").click();
+    if (e.key === "ArrowLeft") $("[data-ant]").click();
+  });
+
+  /* foto ampliada */
+  document.addEventListener("click", (e) => { const img = e.target.closest(".trilho img"); if (!img) return; const z = $("#zoom"); $("img", z).src = img.src; z.showModal(); });
+  $("#zoom").addEventListener("click", () => $("#zoom").close());
+
+  /* simulador */
+  const brl = (v) => "R$ " + Math.round(v).toLocaleString("pt-BR");
+  const sim = () => { const v = +$("#sim-v").value; $("#sim-val").textContent = brl(v); $("#sim-g").textContent = brl(139 + v * .02); $("#sim-g2").textContent = brl(309 + v * .01); };
+  $("#sim-v").addEventListener("input", sim); sim();
+
+  /* contraproposta (fica guardada neste aparelho) e aceite pelo zap */
+  const campos = ["ct-imp", "ct-men", "ct-forma", "ct-obs"];
+  const guardado = JSON.parse(localStorage.getItem("onda:proposta") || "{}");
+  campos.forEach((c) => { const el = $("#" + c); el.value = guardado[c] || ""; el.addEventListener("input", () => { guardado[c] = el.value; localStorage.setItem("onda:proposta", JSON.stringify(guardado)); }); });
+  $("#ct-mandar").onclick = () => {
+    const v = (c) => $("#" + c).value.trim() || "—";
+    const txt = `Fala, Tobias! Contraproposta da Onda do Estilo:\n• implantação: R$ ${v("ct-imp")}\n• mensalidade: R$ ${v("ct-men")}\n• forma: ${v("ct-forma")}\n• obs.: ${v("ct-obs")}`;
+    open(`https://wa.me/${ZAP}?text=${encodeURIComponent(txt)}`, "_blank", "noopener");
+  };
+  $("#bt-bora").href = `https://wa.me/${ZAP}?text=${encodeURIComponent("Bora colocar a Onda no ar! 🤙 Vamos fechar a proposta do site + sistema.")}`;
+  const marcados = JSON.parse(localStorage.getItem("onda:proposta-precisa") || "{}");
+  $$("#precisa input").forEach((i) => { i.checked = !!marcados[i.dataset.k]; i.onchange = () => { marcados[i.dataset.k] = i.checked; localStorage.setItem("onda:proposta-precisa", JSON.stringify(marcados)); }; });
+})();
+</script>
+</body>
+</html>

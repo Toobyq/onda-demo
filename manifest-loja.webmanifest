@@ -1,0 +1,17 @@
+{
+  "name": "Onda do Estilo",
+  "short_name": "Onda",
+  "description": "nunca foi sorte, sempre foi streetwear. loja física em Carlos Barbosa - RS, envio pra todo o Brasil.",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#efeee9",
+  "theme_color": "#0c0c0e",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "assets/icones/loja-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icones/loja-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icones/loja-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Onda do Estilo · streetwear em Carlos Barbosa</title>
+<meta name="description" content="Nunca foi sorte, sempre foi streetwear. Hocks, Chronic, WATS, LRG e mais. Produtos originais com preço justo. Loja física em Carlos Barbosa - RS, envio para todo o Brasil.">
+<meta name="theme-color" content="#0c0c0e">
+<meta property="og:title" content="Onda do Estilo · streetwear">
+<meta property="og:description" content="nunca foi sorte, sempre foi streetwear. loja física em Carlos Barbosa - RS · envio pra todo 🇧🇷">
+<meta property="og:image" content="assets/icones/compartilhar.jpg">
+<link rel="manifest" href="manifest-loja.webmanifest">
+<link rel="icon" href="assets/icones/loja-32.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icones/loja-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Onda">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/loja.css">
+</head>
+<body>
+<a class="so-leitor" href="#loja">pular para os produtos</a>
+
+<header class="topo" id="topo">
+  <a class="topo-marca" href="#" aria-label="Onda do Estilo, início"><span data-letreiro></span></a>
+  <nav class="topo-nav" aria-label="seções">
+    <a href="#drop">drop</a><a href="#loja">loja</a><a href="#sessoes">sessões</a><a href="#balcao">balcão</a><a href="#visita">a loja</a>
+  </nav>
+  <div class="topo-acoes">
+    <button class="ic-bt" id="bt-busca" aria-label="buscar" data-ic="busca"></button>
+    <button class="ic-bt sacola-bt" id="bt-sacola" aria-label="abrir sacola"><span data-ic="sacola"></span><b id="sacola-n" hidden>0</b></button>
+  </div>
+</header>
+
+<main>
+  <!-- PAREDE: a entrada da loja -->
+  <section class="parede" aria-labelledby="t-parede">
+    <div class="parede-mural" id="mural-hero" aria-hidden="true"></div>
+    <figure class="foto-fita f1"><img src="assets/fotos/look-ruinas.webp" alt="cliente da Onda num ensaio em uma casa abandonada com musgo" loading="eager"><figcaption>verão 2k27</figcaption></figure>
+    <figure class="foto-fita f2"><img src="assets/fotos/hocks-concorde.webp" alt="tênis Hocks Concorde marrom na mão" loading="eager"><figcaption>hocks concorde</figcaption></figure>
+    <figure class="foto-fita f3"><img src="assets/fotos/look-roxo.webp" alt="modelo de gorro roxo e moletom marinho" loading="lazy"><figcaption>sessão style</figcaption></figure>
+    <div class="parede-centro">
+      <h1 id="t-parede" class="parede-letreiro" data-letreiro></h1>
+      <p class="parede-frase">nunca foi sorte,<br><mark>sempre foi streetwear</mark></p>
+      <div class="parede-bts">
+        <a class="bt roxo" href="#drop">ver o drop 2k27</a>
+        <a class="bt vazado" href="#loja">entrar na loja</a>
+      </div>
+      <p class="parede-sub mono">📍 carlos barbosa - rs · envio pra todo 🇧🇷</p>
+    </div>
+    <div class="adesivos-soltos" id="adesivos-parede"></div>
+  </section>
+
+  <div class="fita" aria-hidden="true"><div id="fita1"></div></div>
+
+  <!-- DROP -->
+  <section class="drop" id="drop" aria-labelledby="t-drop">
+    <div class="drop-cab">
+      <p class="mono kicker">sessão verão 2k27 👹😼</p>
+      <h2 class="titulo" id="t-drop">o drop<br>tá na casa</h2>
+      <p class="drop-txt">acabou de chegar na lojinha du pessual. peça boa não fica parada: quando esgota, o site avisa e tu entra na fila do <b>“avisa quando chegar”</b>.</p>
+    </div>
+    <div class="drop-trilho" id="drop-trilho" tabindex="0" aria-label="novidades, role para o lado"></div>
+  </section>
+
+  <!-- LOJA -->
+  <section class="loja" id="loja" aria-labelledby="t-loja">
+    <div class="loja-cab">
+      <h2 class="titulo" id="t-loja">a loja</h2>
+      <label class="busca"><span data-ic="busca"></span><input id="busca" type="search" placeholder="hocks, camiseta, 42…" autocomplete="off" aria-label="buscar produtos"></label>
+    </div>
+    <div class="filtros" role="toolbar" aria-label="filtros">
+      <div class="chips" id="f-cat"></div>
+      <div class="filtros-linha">
+        <select id="f-marca" aria-label="marca"><option value="">todas as marcas</option></select>
+        <select id="f-tam" aria-label="tamanho"><option value="">qualquer tamanho</option></select>
+        <select id="f-ord" aria-label="ordenar"><option value="destaque">destaques</option><option value="novo">mais novos</option><option value="menor">menor preço</option><option value="maior">maior preço</option></select>
+        <label class="so-estoque"><input type="checkbox" id="f-disp"> só com estoque</label>
+      </div>
+    </div>
+    <p class="loja-conta mono" id="loja-conta" aria-live="polite"></p>
+    <div class="grade" id="grade"></div>
+  </section>
+
+  <div class="fita roxa" aria-hidden="true"><div id="fita2"></div></div>
+
+  <!-- SESSÕES -->
+  <section class="sessoes" id="sessoes" aria-labelledby="t-sessoes">
+    <div class="sessoes-cab">
+      <h2 class="titulo" id="t-sessoes">sessões</h2>
+      <p>todas as peças usadas nas gravações tu encontra aqui. toca na foto e vê o que tá no look.</p>
+    </div>
+    <div class="sessoes-grade" id="sessoes-grade"></div>
+  </section>
+
+  <!-- BALCÃO DE ADESIVOS -->
+  <section class="balcao" id="balcao" aria-labelledby="t-balcao">
+    <div class="balcao-cab">
+      <h2 class="titulo" id="t-balcao">o balcão</h2>
+      <p>igual o da loja: cheio de adesivo. <b>arrasta</b> pra bagunçar, <b>toca numa marca</b> pra ver as peças dela.</p>
+    </div>
+    <div class="balcao-tampo" id="balcao-tampo"></div>
+  </section>
+
+  <!-- VISITA -->
+  <section class="visita" id="visita" aria-labelledby="t-visita">
+    <div class="visita-mural" id="mural-visita" aria-hidden="true"></div>
+    <div class="visita-card">
+      <h2 class="titulo" id="t-visita">cola<br>na loja</h2>
+      <p class="mono" id="visita-end"></p>
+      <p id="visita-hora"></p>
+      <div class="visita-bts">
+        <a class="bt zap" id="bt-zap" target="_blank" rel="noopener"><span data-ic="zap"></span> chama no zap</a>
+        <a class="bt claro" id="bt-grupo" target="_blank" rel="noopener">entrar no grupo</a>
+        <a class="bt vazado claro-borda" id="bt-insta" target="_blank" rel="noopener"><span data-ic="insta"></span> @ondadoestilo</a>
+      </div>
+      <ul class="visita-lista">
+        <li><b>original</b> só produto original, com preço justo</li>
+        <li><b>pix</b> 5% off no pix pelo site</li>
+        <li><b>troca</b> 7 dias pra trocar tamanho</li>
+        <li><b>envio</b> pra todo o Brasil, motoboy na cidade</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div data-letreiro class="rodape-letreiro"></div>
+  <p class="mono">produtos originais com preço justo</p>
+  <p class="rodape-links"><a href="#" id="bt-instalar">instalar o app da Onda</a> · <a href="painel.html">área da loja</a></p>
+  <p class="rodape-mini">Onda do Estilo · Carlos Barbosa - RS</p>
+</footer>
+
+<!-- barra de baixo no celular -->
+<nav class="barra" aria-label="atalhos">
+  <a href="#drop">drop</a><a href="#loja">loja</a><button id="bt-sacola2" class="barra-sacola">sacola <b id="sacola-n2">0</b></button>
+</nav>
+
+<!-- produto -->
+<dialog class="folha" id="dlg-produto" aria-labelledby="pd-nome"></dialog>
+<!-- sacola -->
+<dialog class="gaveta" id="dlg-sacola" aria-label="sacola"></dialog>
+<!-- finalizar -->
+<dialog class="folha folha-alta" id="dlg-checkout" aria-label="finalizar pedido"></dialog>
+<!-- pedido feito / acompanhar -->
+<dialog class="folha folha-alta" id="dlg-pedido" aria-label="teu pedido"></dialog>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/demo.js"></script>
+<script src="assets/js/dados.js"></script>
+<script src="assets/js/automacoes.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/vendor/qrcode.js"></script>
+<script src="assets/js/sync.js"></script>
+<script src="assets/js/movimento.js"></script>
+<script src="assets/js/loja.js"></script>
+</body>
+</html>

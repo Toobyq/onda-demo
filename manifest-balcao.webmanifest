@@ -1,0 +1,21 @@
+{
+  "name": "Balcão · Onda do Estilo",
+  "short_name": "Balcão",
+  "description": "o sistema da loja: vendas, pedidos do site, estoque, caixa e números.",
+  "id": "./painel.html",
+  "start_url": "./painel.html#hoje",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0c0e",
+  "theme_color": "#0c0c0e",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "assets/icones/balcao-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icones/balcao-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icones/balcao-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "nova venda", "url": "./painel.html#vender", "icons": [{ "src": "assets/icones/balcao-192.png", "sizes": "192x192" }] },
+    { "name": "pedidos", "url": "./painel.html#pedidos", "icons": [{ "src": "assets/icones/balcao-192.png", "sizes": "192x192" }] }
+  ]
+}

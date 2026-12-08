@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Balcão · Onda do Estilo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0c0e">
+<link rel="manifest" href="manifest-balcao.webmanifest">
+<link rel="icon" href="assets/icones/balcao-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icones/balcao-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Balcão">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/painel.css">
+</head>
+<body>
+<!-- entrada: quem tá no balcão -->
+<section class="entrada" id="entrada" hidden>
+  <div class="entrada-mural" id="entrada-mural" aria-hidden="true"></div>
+  <div class="entrada-caixa">
+    <div data-letreiro class="entrada-letreiro"></div>
+    <p class="mono entrada-sub">balcão · o sistema da loja</p>
+    <div id="entrada-corpo"></div>
+  </div>
+</section>
+
+<div class="app" id="app" hidden>
+  <aside class="lateral" aria-label="menu">
+    <a class="lateral-marca" href="#hoje" aria-label="Balcão, início"><span data-letreiro></span><small class="mono">balcão</small></a>
+    <nav class="lateral-nav" id="nav"></nav>
+    <div class="lateral-pe">
+      <a class="lateral-site" href="index.html" target="_blank" rel="noopener">ver o site ↗</a>
+      <button class="lateral-quem" id="bt-sair"></button>
+    </div>
+  </aside>
+  <main class="conteudo" id="tela" tabindex="-1"></main>
+  <nav class="abas" id="abas" aria-label="atalhos"></nav>
+</div>
+
+<dialog class="modal" id="modal"></dialog>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/demo.js"></script>
+<script src="assets/js/dados.js"></script>
+<script src="assets/js/automacoes.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/vendor/qrcode.js"></script>
+<script src="assets/js/leitor.js"></script>
+<script src="assets/js/sync.js"></script>
+<script src="assets/js/painel.js"></script>
+<script src="assets/js/painel-vender.js"></script>
+<script src="assets/js/painel-gestao.js"></script>
+<script src="assets/js/painel-cadastro.js"></script>
+</body>
+</html>
